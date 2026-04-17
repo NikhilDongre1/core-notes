@@ -1,0 +1,151 @@
+CREATE DATABASE College;
+USE College;
+
+CREATE TABLE student(
+rollno INT PRIMARY KEY,
+name VARCHAR(50) NOT NULL,
+marks INT NOT NULL,
+grade VARCHAR(1),
+city VARCHAR(10)
+);
+
+CREATE TABLE dept(
+id INT  PRIMARY KEY,
+name VARCHAR(20)
+);
+CREATE TABLE teacher(
+id INT PRIMARY KEY,
+name VARCHAR(20),
+d_id INT,
+FOREIGN KEY (d_id) REFERENCES dept(id)
+ON DELETE CASCADE
+ON UPDATE CASCADE 
+);
+INSERT INTO dept VALUE (1001,"IT");
+insert into teacher value (1001,"kaleb",1001);
+update dept
+set id = 1002
+where id = 1001;
+select * from teacher;
+
+
+INSERT INTO student (rollno,name,marks,grade,city) VALUE 
+(101,"anil",78,"C","Pune"),
+(102,"bhumika",93,"A","Mumbai"),
+(103,"chetan",85,"B","Mumbai"),
+(104,"dhru",96,"A","Delhi"),
+(105,"emanuel",12,"F","Delhi"),
+(106,"farah",82,"B","Delhi");
+
+SELECT DISTINCT city FROM student;
+
+SELECT name , grade FROM student WHERE marks>=90;
+SELECT rollno,name , grade FROM student WHERE marks>10 AND city = "Delhi";
+SELECT * from student WHERE marks BETWEEN 80 and 90;
+SELECT * FROM student WHERE city NOT IN ("Pune","Delhi");
+SELECT * FROM student LIMIT 3;
+-- print top 3 using descending order.
+SELECT * FROM student ORDER BY marks DESC LIMIT 3;
+-- avg, max, min, count,sum functions
+SELECT AVG(marks) FROM student;
+SELECT city, count(name) FROM student GROUP BY city;
+-- find avg marks in each city in ascending order
+SELECT city , avg(marks) FROM student GROUP BY city ORDER BY avg(marks);
+SELECT grade, COUNT(name) FROM student GROUP BY grade;
+
+-- count number of students in city having >90 marks.
+SELECT city, COUNT(rollno) FROM student GROUP BY city HAVING MAX(marks) > 90 ;
+-- order of commands
+SELECT city, COUNT(rollno)
+FROM student
+WHERE grade="A"
+GROUP BY city
+HAVING MAX(marks) > 80;
+
+-- table updation
+SET SQL_SAFE_UPDATES = 0;  -- FOR ENABLING UPDATION
+
+UPDATE student
+SET marks = marks+1;
+
+UPDATE student 
+SET grade = "O"
+WHERE grade = "A";
+
+DELETE FROM student;   -- DON'T , erase all data from student
+DELETE FROM student
+WHERE marks = 12;
+
+
+
+
+
+create table  asdf(
+ rollno int primary key,
+ name varchar(100)
+);
+
+desc asdf;
+
+alter table asdf add address varchar(100);
+insert into asdf (rollno,name,address) value (1,"nik",'wretr vs');
+select * from asdf;
+truncate table asdf;
+drop table asdf;
+
+
+
+
+---------------------------------------------------------------------------------
+
+use College;
+
+create table student1(
+rollno int primary key,
+name varchar(20) not null,
+marks int ,
+dept varchar(10)
+);
+
+drop table student1;
+truncate table student1; -- removes data, not table
+
+-- DML
+insert into student1 (rollno,name,marks,dept) values (1,'nikhil',90,'cse'),(2,'asd',60,'it'),(3,'wert',89,'ece');
+
+update student1 
+set dept = 'cse'
+where rollno in (1,2);
+
+delete from student1 where marks = 89;
+
+select * from student1;
+
+select * from student1 where dept like 'c_%' ; -- firt letter c and 2 words.
+
+select dept, count(rollno) from student1 group by dept having avg(marks) > 60;
+
+select max(marks) from student1 where marks < (select max(marks) from student1 );
+
+
+-- ------------------------------------------------------------------------------------------------
+
+create database lpu;
+use lpu;
+create table stdlpu(
+sid int primary key,
+sname varchar(10)
+);
+
+insert into stdlpu (sid,sname) values(1,'a'),(2,'b'),(3,'c'),(4,'d'),(5,'e'),(6,'f');
+
+
+create table courselpu(
+cid int primary key,
+sid int,
+cname varchar(20)
+);
+insert into courselpu (cid,sid,cname) values(1,1,'dbns'),(2,2,'os'),(4,7,'dsa'),(5,8,'daa'),(7,10,'ece'),(3,3,'java'),(6,9,'cpp');
+
+select * from stdlpu as a inner join courselpu as b on a.sid = b.sid;
+
